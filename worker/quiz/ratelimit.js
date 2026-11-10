@@ -9,6 +9,8 @@ export const LIMITS = {
   partial: { limit: 60, windowMs: HOUR }, // anonymous progress saves
   click: { limit: 30, windowMs: HOUR }, // booking-click beacons
   guide: { limit: 5, windowMs: HOUR }, // guide emails
+  waitlist: { limit: 5, windowMs: HOUR }, // /os waiting list signups, per IP
+  waitlist_all: { limit: 60, windowMs: HOUR }, // /os waiting list signups, whole site (protects the Notion allowance the quiz needs)
 };
 
 /** Sliding-window hit log for one key. */
@@ -37,7 +39,7 @@ const memory = new Map();
 
 /**
  * @param {import('../index.js').Env} env
- * @param {'analyze'|'partial'|'click'|'guide'} bucket
+ * @param {'analyze'|'partial'|'click'|'guide'|'waitlist'|'waitlist_all'} bucket
  * @param {string} ip
  * @returns {Promise<{ allowed: boolean, retryAfter: number }>}
  */

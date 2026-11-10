@@ -4,6 +4,7 @@
 // so the site behaves exactly as it did before the Worker existed.
 import { handleAnalyze, handleClick } from './quiz/handlers.js';
 import { handleGuide, handleGuideConfig, handleGuideSignup, handleGuideUnsubscribe } from './quiz/guide.js';
+import { handleWaitlist } from './quiz/waitlist.js';
 
 export { RateLimiter } from './quiz/ratelimit.js';
 
@@ -42,6 +43,7 @@ export default {
     if (pathname === '/api/guide/signup') return handleGuideSignup(request, env, ctx);
     if (pathname === '/api/guide/config') return handleGuideConfig(request, env);
     if (pathname === '/api/guide/unsubscribe') return handleGuideUnsubscribe(request, env, ctx);
+    if (pathname === '/api/waitlist') return handleWaitlist(request, env, ctx);
     return env.ASSETS.fetch(request);
   },
 };

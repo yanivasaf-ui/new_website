@@ -28,6 +28,11 @@ const flat = (p) => ({
   guide_consent: p.properties.guide_consent?.checkbox,
   guide_sent_at: p.properties.guide_sent_at?.date?.start,
   guide_unsubscribed_at: p.properties.guide_unsubscribed_at?.date?.start,
+  // read by waitlist-test.mjs
+  pain: p.properties.pain?.rich_text?.[0]?.text?.content,
+  utm_source: p.properties.utm_source?.rich_text?.[0]?.text?.content,
+  consent: p.properties.consent?.checkbox,
+  session_id: p.properties.session_id?.rich_text?.[0]?.text?.content,
 });
 
 // GET /_reject?on=1 makes the fake refuse writes that carry guide_* properties, like Notion does when they do not exist yet.

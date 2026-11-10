@@ -6,3 +6,9 @@
 
 /decks/*
   X-Robots-Tag: noindex, nofollow
+
+/os
+  X-Robots-Tag: noindex, nofollow
+
+/os/*
+  X-Robots-Tag: noindex, nofollow
