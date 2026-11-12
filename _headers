@@ -12,3 +12,9 @@
 
 /os/*
   X-Robots-Tag: noindex, nofollow
+
+/wolt
+  X-Robots-Tag: noindex, nofollow
+
+/wolt/*
+  X-Robots-Tag: noindex, nofollow
