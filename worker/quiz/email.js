@@ -120,5 +120,5 @@ export async function sendClickEmail(env, lead) {
   ]);
   if (lead.url) rows.push(['Notion', `<a href="${esc(lead.url)}">פתיחה</a>`]);
   const textBody = rows.map(([k, v]) => `${k}: ${v.replace(/<[^>]+>/g, '')}`).join('\n');
-  return send(env, subject, `<p>לחצו על הכפתור לקביעת שיחה ב-Cal.com.</p>${table(rows)}`, textBody);
+  return send(env, subject, `<p>לחצו על הכפתור לקביעת שיחה ב-Calendly.</p>${table(rows)}`, textBody);
 }

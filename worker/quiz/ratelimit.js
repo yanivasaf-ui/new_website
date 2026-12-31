@@ -11,6 +11,8 @@ export const LIMITS = {
   guide: { limit: 5, windowMs: HOUR }, // guide emails
   waitlist: { limit: 5, windowMs: HOUR }, // /os waiting list signups, per IP
   waitlist_all: { limit: 60, windowMs: HOUR }, // /os waiting list signups, whole site (protects the Notion allowance the quiz needs)
+  pulse: { limit: 30, windowMs: HOUR }, // pre-workshop questionnaire saves, per IP (a team may share one office IP)
+  pulse_all: { limit: 200, windowMs: HOUR }, // pre-workshop questionnaire, whole site
 };
 
 /** Sliding-window hit log for one key. */
@@ -39,7 +41,7 @@ const memory = new Map();
 
 /**
  * @param {import('../index.js').Env} env
- * @param {'analyze'|'partial'|'click'|'guide'|'waitlist'|'waitlist_all'} bucket
+ * @param {'analyze'|'partial'|'click'|'guide'|'waitlist'|'waitlist_all'|'pulse'|'pulse_all'} bucket
  * @param {string} ip
  * @returns {Promise<{ allowed: boolean, retryAfter: number }>}
  */

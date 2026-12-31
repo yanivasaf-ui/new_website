@@ -73,12 +73,12 @@
       </div>
       <div style="display:flex; align-items:center; gap:clamp(4px,0.6vw,8px)">
         <button type="button" onClick="{{ toggleLang }}" aria-label="{{ langSwitchLabel }}" style="display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; flex-shrink:0; border:0; border-radius:50%; background:transparent; color:#F1EAE0; font:inherit; font-weight:600; font-size:13px; cursor:pointer; opacity:0.62" style-hover="opacity:1">{{ langSwitchText }}</button>
-        <a href="https://cal.com/asaf-yaniv-hlwofj/20min" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; height:clamp(44px,5.4vw,48px); color:#15130F; background:#F1EAE0; padding:0 clamp(18px,2vw,26px); border-radius:999px; font-weight:600; font-size:clamp(14px,1.15vw,16.5px); white-space:nowrap" style-hover="background:#FFFFFF; color:#15130F">{{ talkLabel }}</a>
+        <a href="https://calendly.com/asaf-ensemble-ai/20min" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; height:clamp(44px,5.4vw,48px); color:#15130F; background:#F1EAE0; padding:0 clamp(18px,2vw,26px); border-radius:999px; font-weight:600; font-size:clamp(14px,1.15vw,16.5px); white-space:nowrap" style-hover="background:#FFFFFF; color:#15130F">{{ talkLabel }}</a>
       </div>
     </sc-if>
     <sc-if value="{{ mobile }}" hint-placeholder-val="{{ false }}">
       <div style="display:flex; align-items:center; gap:6px">
-        <a href="https://cal.com/asaf-yaniv-hlwofj/20min" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; height:44px; color:#15130F; background:#F1EAE0; padding:0 16px; border-radius:999px; font-weight:600; font-size:15px; white-space:nowrap" style-hover="background:#FFFFFF; color:#15130F">{{ talkLabel }}</a>
+        <a href="https://calendly.com/asaf-ensemble-ai/20min" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; height:44px; color:#15130F; background:#F1EAE0; padding:0 16px; border-radius:999px; font-weight:600; font-size:15px; white-space:nowrap" style-hover="background:#FFFFFF; color:#15130F">{{ talkLabel }}</a>
         <button type="button" onClick="{{ toggleMenu }}" aria-expanded="{{ menuOpen }}" aria-label="{{ menuLabel }}" style="display:inline-flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; width:44px; height:44px; flex-shrink:0; border:0; border-radius:50%; background:transparent; box-shadow:inset 0 0 0 1.5px rgba(241,234,224,0.28); cursor:pointer; padding:0">
           <span ref="{{ bar1Ref }}" aria-hidden="true" style="display:block; width:16px; height:1.5px; border-radius:1px; background:#F1EAE0; transition:transform 0.2s ease"></span>
           <span ref="{{ bar2Ref }}" aria-hidden="true" style="display:block; width:16px; height:1.5px; border-radius:1px; background:#F1EAE0; transition:transform 0.2s ease"></span>
@@ -429,7 +429,7 @@
       <video data-dot-trail-suppress="" src="/talk-selfie.mp4#t=0.05" preload="metadata" playsInline="{{ true }}" controls="{{ true }}" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover"></video>
     </div>
     <div style="display:flex; flex-direction:column; align-items:flex-start; gap:clamp(18px,2vw,32px)">
-    <a data-dot-trail-suppress="" href="https://cal.com/asaf-yaniv-hlwofj/20min" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; justify-self:start; background:#22335C; color:#F1EAE0; border-radius:999px; padding:clamp(18px,2vw,34px) clamp(32px,4vw,72px); font-weight:600; font-size:clamp(32px,4.6vw,88px); line-height:1.05; letter-spacing:-0.04em; white-space:nowrap; box-shadow:0 4px 28px rgba(34,51,92,0.22); transition:background 0.18s ease, transform 0.18s ease" style-hover="background:#1A2848; color:#F1EAE0; transform:scale(1.025)">
+    <a data-dot-trail-suppress="" href="https://calendly.com/asaf-ensemble-ai/20min" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; justify-self:start; background:#22335C; color:#F1EAE0; border-radius:999px; padding:clamp(18px,2vw,34px) clamp(32px,4vw,72px); font-weight:600; font-size:clamp(32px,4.6vw,88px); line-height:1.05; letter-spacing:-0.04em; white-space:nowrap; box-shadow:0 4px 28px rgba(34,51,92,0.22); transition:background 0.18s ease, transform 0.18s ease" style-hover="background:#1A2848; color:#F1EAE0; transform:scale(1.025)">
       <sc-if value="{{ en }}" hint-placeholder-val="{{ true }}">Talk to me.</sc-if>
       <sc-if value="{{ he }}" hint-placeholder-val="{{ false }}"><span style="letter-spacing:-0.01em">דברו איתי.</span></sc-if>
     </a>

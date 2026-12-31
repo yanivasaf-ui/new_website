@@ -22,7 +22,7 @@ const COPY = {
   unsubDone: 'הוסרתם מהרשימה. לא אשלח לכם עוד מיילים.', // G7
   unsubBad: 'הקישור לא תקין.', // technical text, not in the approved copy: Udi to write
 };
-const CAL_URL = 'https://cal.com/asaf-yaniv-hlwofj/20min';
+const CAL_URL = 'https://calendly.com/asaf-ensemble-ai/20min';
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 /** @param {import('../index.js').Env} env */

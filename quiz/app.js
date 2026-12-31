@@ -4,7 +4,7 @@ import { question, LIMITS } from './questions.js';
 import { normalizeIlMobile } from './phone.js';
 import { suggestEmailFix } from './email-hint.js';
 
-const CAL_URL = 'https://cal.com/asaf-yaniv-hlwofj/20min';
+const CAL_URL = 'https://calendly.com/asaf-ensemble-ai/20min';
 const SITE_URL = 'https://ensemble-ai.io/he/';
 const STORE_KEY = 'ensemble-quiz-v1';
 const TYPING_MS = 650; // dots shown before each question

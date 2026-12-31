@@ -5,6 +5,7 @@
 import { handleAnalyze, handleClick } from './quiz/handlers.js';
 import { handleGuide, handleGuideConfig, handleGuideSignup, handleGuideUnsubscribe } from './quiz/guide.js';
 import { handleWaitlist } from './quiz/waitlist.js';
+import { handlePulse } from './quiz/pulse.js';
 
 export { RateLimiter } from './quiz/ratelimit.js';
 
@@ -21,6 +22,7 @@ export { RateLimiter } from './quiz/ratelimit.js';
  * @property {string} [QUIZ_TEMPLATE_FALLBACK]
  * @property {string} [NOTION_TOKEN]
  * @property {string} [NOTION_QUIZ_DB_ID]
+ * @property {string} [NOTION_PULSE_DB_ID] private database for the pre-workshop questionnaire (/api/pulse)
  * @property {string} [NOTION_BASE_URL]
  * @property {string} [RESEND_API_KEY]
  * @property {string} [LEAD_EMAIL_FROM]
@@ -44,6 +46,7 @@ export default {
     if (pathname === '/api/guide/config') return handleGuideConfig(request, env);
     if (pathname === '/api/guide/unsubscribe') return handleGuideUnsubscribe(request, env, ctx);
     if (pathname === '/api/waitlist') return handleWaitlist(request, env, ctx);
+    if (pathname === '/api/pulse') return handlePulse(request, env, ctx);
     return env.ASSETS.fetch(request);
   },
 };

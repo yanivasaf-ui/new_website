@@ -69,7 +69,7 @@ ok('guide: exactly one email, to the visitor', sent.length === 1 && sent[0].to?.
 const mail = sent[0] || {};
 ok('email: approved subject', mail.subject === 'המדריך שלכם: איך בונים את הסוכן הראשון');
 ok('email: greeting uses the name', (mail.text || '').startsWith('שלום בדיקה,'));
-ok('email: guide link and one booking link', (mail.text || '').includes('https://example.com/guide.pdf') && ((mail.text || '').match(/cal\.com/g) || []).length === 1);
+ok('email: guide link and one booking link', (mail.text || '').includes('https://example.com/guide.pdf') && ((mail.text || '').match(/calendly\.com/g) || []).length === 1);
 ok('email: unsubscribe link with a token', /\/api\/guide\/unsubscribe\?t=/.test(mail.text || ''));
 ok('email: no "free" / "חינם"', !/free|חינם/i.test(mail.text || ''));
 ok('notion: guide_sent_at saved', (await dump()).find((p) => p.guide_sent_at) !== undefined);
