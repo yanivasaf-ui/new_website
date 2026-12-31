@@ -2,3 +2,16 @@
 .gitignore
 wrangler.toml
 .assetsignore
+node_modules/
+worker/
+scripts/
+package.json
+package-lock.json
+jsconfig.json
+.dev.vars
+.dev.vars.example
+.wrangler/
+.build/
+QUIZ.md
+quiz/mockup.html
+jsconfig.page.json

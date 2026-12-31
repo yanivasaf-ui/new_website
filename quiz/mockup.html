@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="format-detection" content="telephone=no, email=no">
+<title>קוויז: מוקאפ מסכים</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/quiz/quiz.css">
+<style>
+  /* mockup gallery only */
+  body.mock { background: #DBC8B1; }
+  .mock-head { max-width: 1100px; margin: 0 auto; padding: 24px 16px 4px; }
+  .mock-head h1 { margin: 0 0 6px; font-size: 24px; }
+  .mock-head p, .mock-head li { font-size: 15px; color: #4b443c; margin: 4px 0; }
+  .mock-head ul { padding-inline-start: 18px; margin: 6px 0 0; }
+  .gallery { display: flex; flex-wrap: wrap; gap: 32px 28px; justify-content: center; padding: 24px 16px 60px; }
+  .shot { margin: 0; display: flex; flex-direction: column; gap: 10px; width: 390px; max-width: 100%; }
+  .shot figcaption { font-size: 14px; font-weight: 700; color: #2E2B27; }
+  .shot figcaption span { font-weight: 400; color: #5b544c; }
+  .frame { height: 780px; border-radius: 40px; overflow: hidden; border: 9px solid #15130F; background: #15130F; box-shadow: 0 18px 40px rgba(21, 19, 15, 0.25); }
+  .frame .app { height: 100%; }
+  @media (max-width: 440px) {
+    .gallery { padding: 16px 0 40px; gap: 28px; }
+    .shot figcaption { padding: 0 16px; }
+    .frame { border: 0; border-radius: 0; height: 740px; box-shadow: none; }
+  }
+</style>
+</head>
+<body class="mock">
+
+<header class="mock-head">
+  <h1>קוויז /quiz/ · מוקאפ של כל המסכים</h1>
+  <p>נתונים מזויפים. כל מסגרת היא מסך טלפון. בדסקטופ הקוויז הוא עמודה ממורכזת ברוחב 420px לכל היותר.</p>
+  <ul>
+    <li>לפני כל שאלה ולפני התוצאה מופיעות נקודות הקלדה במקום השאלה (מסך 2 ו-12).</li>
+    <li>שאלות עם בחירה אחת עוברות הלאה בלחיצה. שאלות עם כמה בחירות, טקסט או פרטים נגמרות בכפתור.</li>
+    <li>מסך 14 (תבנית) הוא מה שמוצג כשה-LLM לא זמין. המשתמש לא רואה הבדל.</li>
+  </ul>
+</header>
+
+<main class="gallery">
+
+<!-- 1 · HERO -->
+<figure class="shot">
+  <figcaption>1 · פתיחה <span>(hero)</span></figcaption>
+  <div class="frame"><div class="app">
+    <section class="hero">
+      <a class="hero__nav" href="https://ensemble-ai.io/he/" aria-label="Ensemble"><img src="/ensemble-lockup-dark.svg" alt="ensemble"></a>
+      <div class="hero__body">
+        <h1>מה בעסק שלך יכול לרוץ בלעדיך?</h1>
+        <p class="hero__sub">6 שאלות, ניתוח אישי, ותדעו בדיוק איפה</p>
+        <div data-slot="hero-video-v2" hidden></div>
+        <button class="btn btn--block" type="button">מתחילים</button>
+        <div class="hero__cred">
+          <span class="avatar" aria-hidden="true">א</span>
+          <span><b>אסף יניב, Ensemble AI.</b> בונה מערכות AI לעסקים. לפני זה הוביל צוותי קריאייטיב ותפעול בקלטורה ובארטליסט.</span>
+        </div>
+      </div>
+    </section>
+  </div></div>
+</figure>
+
+<!-- 2 · TYPING -->
+<figure class="shot">
+  <figcaption>2 · נקודות הקלדה <span>(לפני כל שאלה)</span></figcaption>
+  <div class="frame"><div class="app">
+    <div data-header="1"></div>
+    <main class="screen">
+      <div class="typing" aria-label="השאלה הבאה בדרך"><i></i><i></i><i></i></div>
+    </main>
+  </div></div>
+</figure>
+
+<!-- 3 · Q1 -->
+<figure class="shot">
+  <figcaption>3 · שאלה 1 <span>(תחום)</span></figcaption>
+  <div class="frame"><div class="app">
+    <div data-header="1"></div>
+    <main class="screen">
+      <h2 class="q">מה העסק שלך עושה?</h2>
+      <div class="opts" role="group" aria-label="מה העסק שלך עושה?">
+        <button class="opt" type="button">שירותים מקצועיים (משרד, יועץ, עו"ד, רו"ח)</button>
+        <button class="opt" type="button">בניין, שיפוצים ובעלי מקצוע</button>
+        <button class="opt" type="button">מסחר וחנות (פיזית או אונליין)</button>
+        <button class="opt" type="button">מסעדה, קפה, אירוח</button>
+        <button class="opt" type="button">בריאות, טיפול, יופי וכושר</button>
+        <button class="opt" type="button">נדל"ן, ביטוח, פיננסים</button>
+        <button class="opt" type="button">חינוך והדרכה</button>
+        <button class="opt" type="button">אחר</button>
+      </div>
+    </main>
+  </div></div>
+</figure>
+
+<!-- 4 · Q1 OTHER -->
+<figure class="shot">
+  <figcaption>4 · שאלה 1 <span>("אחר" עם טקסט קצר)</span></figcaption>
+  <div class="frame"><div class="app">
+    <div data-header="1"></div>
+    <main class="screen">
+      <h2 class="q">מה העסק שלך עושה?</h2>
+      <div class="opts">
+        <button class="opt" type="button">חינוך והדרכה</button>
+        <button class="opt" type="button" aria-pressed="true">אחר</button>
+      </div>
+      <input class="input" maxlength="60" placeholder="במילה או שתיים" aria-label="סוג העסק" value="סטודיו לעיצוב">
+    </main>
+    <div class="dock"><button class="btn btn--block" type="button">המשך</button></div>
+  </div></div>
+</figure>
+
+<!-- 5 · Q2 -->
+<figure class="shot">
+  <figcaption>5 · שאלה 2 <span>(גודל)</span></figcaption>
+  <div class="frame"><div class="app">
+    <div data-header="2"></div>
+    <main class="screen">
+      <h2 class="q">כמה אנשים עובדים אצלכם, כולל אותך?</h2>
+      <div class="opts" role="group">
+        <button class="opt" type="button">רק אני</button>
+        <button class="opt" type="button">2-5</button>
+        <button class="opt" type="button">6-15</button>
+        <button class="opt" type="button">16-50</button>
+        <button class="opt" type="button">יותר מ-50</button>
+      </div>
+    </main>
+  </div></div>
+</figure>
+
+<!-- 6 · Q3 MULTI -->
+<figure class="shot">
+  <figcaption>6 · שאלה 3 <span>(עד 2 בחירות + המשך)</span></figcaption>
+  <div class="frame"><div class="app">
+    <div data-header="3"></div>
+    <main class="screen">
+      <h2 class="q">איפה רוב השיחות קורות?</h2>
+      <p class="q__hint">אפשר לבחור עד 2</p>
+      <div class="opts" role="group">
+        <button class="opt" type="button" aria-pressed="true"><span class="opt__check"></span><span>וואטסאפ</span></button>
+        <button class="opt" type="button" aria-pressed="true"><span class="opt__check"></span><span>טלפון</span></button>
+        <button class="opt" type="button"><span class="opt__check"></span><span>מייל</span></button>
+        <button class="opt" type="button"><span class="opt__check"></span><span>אפליקציית הודעות פנימית (<span class="lat">Slack/Teams</span>)</span></button>
+        <button class="opt" type="button"><span class="opt__check"></span><span>פגישות פנים אל פנים</span></button>
+        <button class="opt" type="button"><span class="opt__check"></span><span><span class="lat">CRM</span> או מערכת ייעודית</span></button>
+      </div>
+    </main>
+    <div class="dock"><button class="btn btn--block" type="button">המשך</button></div>
+  </div></div>
+</figure>
+
+<!-- 7 · Q4 -->
+<figure class="shot">
+  <figcaption>7 · שאלה 4 <span>(מאיפה לקוחות מגיעים)</span></figcaption>
+  <div class="frame"><div class="app">
+    <div data-header="4"></div>
+    <main class="screen">
+      <h2 class="q">איך לקוחות חדשים מגיעים אליך?</h2>
+      <div class="opts" role="group">
+        <button class="opt" type="button">המלצות ופה לאוזן</button>
+        <button class="opt" type="button">פייסבוק ואינסטגרם</button>
+        <button class="opt" type="button">גוגל (חיפוש או פרסום)</button>
+        <button class="opt" type="button">אתר ופורמים</button>
+        <button class="opt" type="button">יוזם פניות בעצמי (טלמרקטינג, לינקדין)</button>
+        <button class="opt" type="button">לקוחות קבועים, כמעט אין חדשים</button>
+      </div>
+    </main>
+  </div></div>
+</figure>
+
+<!-- 8 · Q5 + Q5b -->
+<figure class="shot">
+  <figcaption>8 · שאלה 5 <span>(איפה הזמן הולך + שעות, אותו מסך)</span></figcaption>
+  <div class="frame"><div class="app">
+    <div data-header="5"></div>
+    <main class="screen">
+      <h2 class="q">איפה מבזבזים הכי הרבה זמן?</h2>
+      <div class="opts" role="group">
+        <button class="opt" type="button">לענות על אותן שאלות שוב ושוב</button>
+        <button class="opt" type="button" aria-pressed="true">לתאם פגישות ולרדוף אחרי אנשים</button>
+        <button class="opt" type="button">הצעות מחיר, חשבוניות ומסמכים</button>
+        <button class="opt" type="button">מעקב אחרי לידים ולקוחות שנעלמו</button>
+        <button class="opt" type="button">דיווחים, מספרים ותמונת מצב</button>
+        <button class="opt" type="button">לעדכן ולתאם עם העובדים</button>
+        <button class="opt" type="button">תוכן ושיווק</button>
+        <button class="opt" type="button">משהו אחר</button>
+      </div>
+    </main>
+    <div class="dock">
+      <p class="q__sub">כמה שעות בשבוע זה לוקח?</p>
+      <div class="opts opts--wrap" role="group">
+        <button class="opt" type="button">פחות מ-2</button>
+        <button class="opt" type="button">2-5</button>
+        <button class="opt" type="button" aria-pressed="true">5-10</button>
+        <button class="opt" type="button"><bdi dir="ltr">10+</bdi></button>
+      </div>
+      <button class="btn btn--block" type="button">המשך</button>
+    </div>
+  </div></div>
+</figure>
+
+<!-- 9 · Q6 -->
+<figure class="shot">
+  <figcaption>9 · שאלה 6 <span>(טקסט חופשי, אפשר לדלג)</span></figcaption>
+  <div class="frame"><div class="app">
+    <div data-header="6"></div>
+    <main class="screen">
+      <h2 class="q">במשפט אחד: מה הכי מעצבן בעבודה השבועית?</h2>
+      <textarea class="input" rows="3" maxlength="280" aria-label="מה הכי מעצבן בעבודה השבועית">אני מתאם את אותו סיור באתר שלוש פעמים כי הלקוח לא עונה</textarea>
+      <div class="counter">57/280</div>
+    </main>
+    <div class="dock">
+      <button class="btn btn--block" type="button">המשך</button>
+      <button class="opt opt--skip" type="button" style="justify-content:center">דלג</button>
+    </div>
+  </div></div>
+</figure>
+
+<!-- 10 · CONTACT -->
+<figure class="shot">
+  <figcaption>10 · פרטים <span>(לפני התוצאה)</span></figcaption>
+  <div class="frame"><div class="app">
+    <div data-header="7"></div>
+    <main class="screen">
+      <h2 class="q">מעולה. לאן לשלוח את הניתוח?</h2>
+      <form class="form" novalidate>
+        <div class="field">
+          <label for="m-name">שם</label>
+          <input id="m-name" name="name" autocomplete="name" value="יעל">
+        </div>
+        <div class="field">
+          <label for="m-wa">מספר וואטסאפ <small>(לא חובה)</small></label>
+          <input id="m-wa" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="050-1234567" value="050-1234567">
+        </div>
+        <div class="field">
+          <label for="m-email">מייל</label>
+          <input id="m-email" name="email" type="email" inputmode="email" autocomplete="email" dir="ltr" value="yael@example.com">
+        </div>
+        <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <label class="consent"><input type="checkbox" name="consent"> מאשרים שאפשר לחזור אליכם בנוגע לניתוח</label>
+      </form>
+    </main>
+    <div class="dock">
+      <button class="btn btn--block" type="button">לקבלת הניתוח</button>
+      <p class="privacy">הפרטים משמשים רק כדי לחזור אליכם בנוגע לניתוח.</p>
+    </div>
+  </div></div>
+</figure>
+
+<!-- 11 · CONTACT ERROR -->
+<figure class="shot">
+  <figcaption>11 · פרטים <span>(שגיאת מספר)</span></figcaption>
+  <div class="frame"><div class="app">
+    <div data-header="7"></div>
+    <main class="screen">
+      <h2 class="q">מעולה. לאן לשלוח את הניתוח?</h2>
+      <form class="form" novalidate>
+        <div class="field">
+          <label for="e-name">שם</label>
+          <input id="e-name" value="יעל">
+        </div>
+        <div class="field field--error">
+          <label for="e-wa">מספר וואטסאפ <small>(לא חובה)</small></label>
+          <input id="e-wa" type="tel" inputmode="tel" dir="ltr" value="03-123456" aria-invalid="true" aria-describedby="e-wa-err">
+          <span class="field__error" id="e-wa-err">צריך מספר נייד ישראלי, למשל 050-1234567</span>
+        </div>
+        <div class="field">
+          <label for="e-email">מייל</label>
+          <input id="e-email" type="email" dir="ltr" value="yael@example.com">
+        </div>
+        <label class="consent"><input type="checkbox"> מאשרים שאפשר לחזור אליכם בנוגע לניתוח</label>
+      </form>
+    </main>
+    <div class="dock">
+      <button class="btn btn--block" type="button">לקבלת הניתוח</button>
+      <p class="privacy">הפרטים משמשים רק כדי לחזור אליכם בנוגע לניתוח.</p>
+    </div>
+  </div></div>
+</figure>
+
+<!-- 12 · ANALYZING -->
+<figure class="shot">
+  <figcaption>12 · מנתח <span>(4-6 שניות)</span></figcaption>
+  <div class="frame"><div class="app">
+    <div data-header="7"></div>
+    <main class="screen">
+      <h2 class="q">עובר על התשובות</h2>
+      <div class="typing" aria-label="מנתח"><i></i><i></i><i></i></div>
+    </main>
+  </div></div>
+</figure>
+
+<!-- 13 · RESULT (LLM) -->
+<figure class="shot">
+  <figcaption>13 · תוצאה <span>(דוגמה ממודל השפה, גוללים למטה)</span></figcaption>
+  <div class="frame"><div class="app">
+    <div data-header="done"></div>
+    <main class="screen">
+      <h2 class="q">ככה זה נראה מהצד שלי</h2>
+      <div class="result">
+        <section class="block">
+          <h2>מה ראיתי</h2>
+          <p>בניין ושיפוצים, צוות של 6-15 אנשים, והשיחות קורות בעיקר בוואטסאפ ובטלפון. כתבת שאת אותו סיור באתר מתאמים שלוש פעמים כי הלקוח לא עונה. זה לא עניין של סדר, זה עניין של מי רודף אחרי מי.</p>
+        </section>
+        <section class="block">
+          <h2>המקום הכי יקר שלך</h2>
+          <p>הזמן שהולך על לרדוף אחרי אישורים. כל סיור שלא נסגר בפעם הראשונה עולה עוד שיחה, עוד הודעה, ולפעמים עוד נסיעה.</p>
+          <div class="estimate"><b>הערכה גסה</b> בערך 20-40 שעות בחודש, לפי 5-10 שעות בשבוע שסימנת.</div>
+        </section>
+        <section class="block block--main">
+          <h2>מה הייתי בונה לכם</h2>
+          <p class="block__title">מתאם סיורים בוואטסאפ</p>
+          <p>שולח ללקוח קישור לבחור מועד לסיור, מאשר ומזכיר יום לפני, ופונה שוב למי שלא ענה.</p>
+          <dl>
+            <dt>זמן בנייה</dt>
+            <dd>4 ימים</dd>
+            <dt>בשבוע הראשון</dt>
+            <dd>רואים כמה סיורים נקבעו בפעם הראשונה וכמה תזכורות יצאו.</dd>
+          </dl>
+        </section>
+      </div>
+      <footer class="foot">Ensemble AI · בונים AI לתוך הדרך שבה העסק כבר עובד.<br><a href="https://ensemble-ai.io/he/">ensemble-ai.io</a></footer>
+    </main>
+    <div class="dock">
+      <a class="btn btn--block" href="https://calendly.com/asaf-ensemble-ai/20min">בואו נדבר 20 דקות ונבנה את זה</a>
+      <small>קובעים ישר ביומן של אסף</small>
+    </div>
+  </div></div>
+</figure>
+
+<!-- 14 · RESULT (TEMPLATE FALLBACK) -->
+<figure class="shot">
+  <figcaption>14 · תוצאה <span>(תבנית, כשה-LLM לא זמין, אותה פרסונה)</span></figcaption>
+  <div class="frame"><div class="app">
+    <div data-header="done"></div>
+    <main class="screen">
+      <h2 class="q">ככה זה נראה מהצד שלי</h2>
+      <div class="result">
+        <section class="block">
+          <h2>מה ראיתי</h2>
+          <p>עסק בתחום הבנייה והשיפוצים עם 6-15 אנשים, ורוב השיחות קורות בוואטסאפ ובטלפון. כתבת: "אני מתאם את אותו סיור באתר שלוש פעמים כי הלקוח לא עונה".</p>
+        </section>
+        <section class="block">
+          <h2>המקום הכי יקר שלך</h2>
+          <p>התיאום: הודעות הלוך ושוב, תזכורות ידניות ואנשים שלא מגיעים. זה זמן שלא מופיע בשום דוח.</p>
+          <div class="estimate"><b>הערכה גסה</b> לפי מה שסימנת: בערך 20-40 שעות בחודש.</div>
+        </section>
+        <section class="block block--main">
+          <h2>מה הייתי בונה לכם</h2>
+          <p class="block__title">תיאום ותזכורות לסיורים באתר בוואטסאפ</p>
+          <p>קובע סיורים באתר, שולח אישור ותזכורת ופונה שוב למי שלא הגיע.</p>
+          <dl>
+            <dt>זמן בנייה</dt>
+            <dd>4 ימים</dd>
+            <dt>בשבוע הראשון</dt>
+            <dd>רואים כמה סיורים באתר נקבעו בלי הודעות הלוך ושוב וכמה תזכורות יצאו.</dd>
+          </dl>
+        </section>
+      </div>
+      <footer class="foot">Ensemble AI · בונים AI לתוך הדרך שבה העסק כבר עובד.<br><a href="https://ensemble-ai.io/he/">ensemble-ai.io</a></footer>
+    </main>
+    <div class="dock">
+      <a class="btn btn--block" href="https://calendly.com/asaf-ensemble-ai/20min">בואו נדבר 20 דקות ונבנה את זה</a>
+      <small>קובעים ישר ביומן של אסף</small>
+    </div>
+  </div></div>
+</figure>
+
+<!-- 15 · NETWORK ERROR -->
+<figure class="shot">
+  <figcaption>15 · שגיאת רשת <span>(הבקשה לא הגיעה לשרת)</span></figcaption>
+  <div class="frame"><div class="app">
+    <div data-header="7"></div>
+    <main class="screen">
+      <h2 class="q">משהו נתקע בדרך</h2>
+      <p class="lead">הניתוח לא הגיע. התשובות שמורות כאן, אפשר לנסות שוב.</p>
+    </main>
+    <div class="dock">
+      <button class="btn btn--block" type="button">לנסות שוב</button>
+      <a class="btn btn--ghost btn--block" href="https://calendly.com/asaf-ensemble-ai/20min">או לקבוע שיחה ישר</a>
+    </div>
+  </div></div>
+</figure>
+
+<!-- 16 · RATE LIMIT / SERVER ERROR -->
+<figure class="shot">
+  <figcaption>16 · עומס <span>(429 או שגיאת שרת)</span></figcaption>
+  <div class="frame"><div class="app">
+    <div data-header="7"></div>
+    <main class="screen">
+      <h2 class="q">יש כרגע עומס</h2>
+      <p class="lead">אפשר לנסות שוב בעוד דקה.</p>
+    </main>
+    <div class="dock">
+      <button class="btn btn--block" type="button">לנסות שוב</button>
+      <a class="btn btn--ghost btn--block" href="https://calendly.com/asaf-ensemble-ai/20min">או לקבוע שיחה ישר</a>
+    </div>
+  </div></div>
+</figure>
+
+</main>
+
+<template id="tpl-header">
+  <header class="bar">
+    <button class="bar__back" type="button" aria-label="חזרה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    <img class="bar__logo" src="/quiz/ensemble-lockup-ink.svg" alt="ensemble">
+    <span aria-hidden="true"></span>
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </header>
+</template>
+<script>
+  // Mockup-only: stamp the shared header into each frame and set progress dots.
+  const tpl = document.getElementById('tpl-header');
+  document.querySelectorAll('[data-header]').forEach((slot) => {
+    const node = tpl.content.cloneNode(true);
+    const step = slot.dataset.header;
+    const n = step === 'done' ? 7 : Number(step);
+    node.querySelectorAll('.dots i').forEach((d, i) => { if (i < n - 1) d.classList.add('on'); else if (i === n - 1) d.classList.add('now'); });
+    if (step === 'done') node.querySelector('.dots').hidden = true;
+    if (step === '1') node.querySelector('.bar__back').disabled = true;
+    slot.replaceWith(node);
+  });
+</script>
+</body>
+</html>

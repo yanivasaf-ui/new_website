@@ -50,3 +50,9 @@ button:focus-visible{outline:2px solid #D9A441;outline-offset:2px}
 #bxhint{position:absolute;right:8px;bottom:10px;font:600 14px 'DM Sans',Arial,sans-serif;color:#4A453E;letter-spacing:.02em;animation:bxh 2.4s ease-in-out infinite}
 @keyframes bxh{50%{opacity:.35}}
 @media (prefers-reduced-motion:reduce){#bxhint{animation:none}}
+/* slides 3 and 4 share one screen: the diagram and text change in place */
+#slide-4{margin-top:calc(-100vh + var(--bar));background:transparent;scroll-snap-align:none;scroll-snap-stop:normal;pointer-events:none}
+#slide-4 section{background:transparent!important}
+#slide-4 section>img{display:none}
+#slide-3.out section>:not(img){opacity:0!important;transition:opacity .6s ease}
+@media (prefers-reduced-motion:reduce){#slide-3.out section>:not(img){transition:none}}

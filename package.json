@@ -1,0 +1,19 @@
+{
+  "name": "ensemble-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "tsc -p jsconfig.json",
+    "build": "wrangler deploy --dry-run --outdir .build",
+    "dev": "wrangler dev --upstream-protocol https --persist-to \"${TMPDIR:-/tmp}/ensemble-wrangler-state\"",
+    "personas": "node scripts/quiz-personas.mjs",
+    "check:page": "tsc -p jsconfig.page.json"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.133.0"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.0",
+    "wrangler": "^4.149.0"
+  }
+}

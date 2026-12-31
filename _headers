@@ -1,2 +1,20 @@
+/g/*
+  X-Robots-Tag: noindex, nofollow
+
+/next/*
+  X-Robots-Tag: noindex, nofollow
+
 /decks/*
+  X-Robots-Tag: noindex, nofollow
+
+/os
+  X-Robots-Tag: noindex, nofollow
+
+/os/*
+  X-Robots-Tag: noindex, nofollow
+
+/wolt
+  X-Robots-Tag: noindex, nofollow
+
+/wolt/*
   X-Robots-Tag: noindex, nofollow

@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Ensemble OS, early access</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700&amp;display=swap" rel="stylesheet">
+<style>
+/* Layout concept: a SaaS product page in the Ensemble look. Floating black pill nav, split hero with a product preview laid over the felt scene,
+   setup steps with small working controls, a tabbed task preview, a signup panel with the honesty strip above it. Tokens come from the Ensemble-AI design system. */
+:root {
+  --cream-50: #F1EAE0; --cream-100: #EFE6D8; --cream-200: #DBC8B1;
+  --paper: #F2EBDD; --paper-field: #F7F1E8; --paper-warm: #F6EFE6;
+  --black: #15130F; --black-hover: #221F1A;
+  --ink: #2E2B27; --ink-2: #4A453E; --ink-3: #5A544B; --stone: #8A8578;
+  --wine: #6B2B3A; --navy: #22335C; --navy-hover: #1A2848; --rust: #C4622D; --error: #8E2F1F;
+  --rule: rgba(46,43,39,0.25); --rule-soft: rgba(46,43,39,0.2); --rule-faint: rgba(46,43,39,0.16);
+  --rule-on-dark: rgba(241,234,224,0.14);
+  --radius-pill: 999px; --radius-panel: 36px; --radius-video: 28px; --radius-card: 16px; --radius-field: 12px;
+  --shadow-nav: 0 6px 30px rgba(21,19,15,0.28); --shadow-cta: 0 4px 28px rgba(34,51,92,0.22);
+  --sans: "Switzer", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --gutter: clamp(22px, 7vw, 140px);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--cream-100); color: var(--ink);
+  font-family: var(--sans); font-size: clamp(17px, 1.15vw, 19px); line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  padding-left: max(0px, env(safe-area-inset-left, 0px)); padding-right: max(0px, env(safe-area-inset-right, 0px));
+}
+@media (max-width: 859px) { body { background: var(--cream-200); } }
+[hidden] { display: none !important; }
+img { max-width: 100%; display: block; }
+a { color: var(--navy); text-underline-offset: 3px; }
+@media (hover: hover) { a:hover { color: var(--rust); } }
+:focus-visible { outline: 3px solid var(--navy); outline-offset: 4px; }
+::selection { background: var(--navy); color: var(--cream-50); }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { font-weight: 600; text-wrap: balance; }
+.wrap { padding-left: max(var(--gutter), env(safe-area-inset-left, 0px)); padding-right: max(var(--gutter), env(safe-area-inset-right, 0px)); }
+.wrap > .inner { max-width: 1240px; margin-inline: auto; }
+.wine { color: var(--wine); }
+
+/* Type scale */
+.h-hero { font-size: clamp(42px, 4.9vw, 76px); line-height: 1; letter-spacing: -0.045em; }
+.h-section { font-size: clamp(34px, 3.6vw, 58px); line-height: 1.05; letter-spacing: -0.04em; }
+.h-card { font-size: clamp(22px, 1.9vw, 30px); line-height: 1.12; letter-spacing: -0.03em; }
+.lead { font-size: clamp(20px, 1.7vw, 28px); line-height: 1.22; letter-spacing: -0.02em; font-weight: 500; }
+.eyebrow { font-size: clamp(13px, 0.95vw, 15px); letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; color: var(--ink-3); }
+.fine { font-size: 14px; line-height: 1.5; color: var(--ink-3); }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 28px; border-radius: var(--radius-pill);
+  font: 500 17px/1 var(--sans); letter-spacing: -0.02em; text-decoration: none; border: 0; cursor: pointer; transition: background-color .18s, color .18s, transform .18s var(--ease); }
+.btn--navy { background: var(--navy); color: var(--cream-50); box-shadow: var(--shadow-cta); }
+.btn--ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--rule); }
+.btn--cream { background: var(--cream-50); color: var(--black); min-height: 42px; padding: 0 20px; font-size: 15px; white-space: nowrap; }
+@media (max-width: 420px) { .btn--cream { padding: 0 14px; font-size: 14px; } .nav img { height: 20px; } }
+.btn--sm { min-height: 36px; padding: 0 16px; font-size: 14px; box-shadow: none; }
+@media (hover: hover) {
+  .btn--navy:hover { background: var(--navy-hover); color: var(--cream-50); transform: scale(1.025); }
+  .btn--ghost:hover { color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+  .btn--cream:hover { background: #fff; color: var(--black); }
+  .btn--sm:hover { transform: none; }
+}
+
+/* Nav */
+.nav { position: sticky; top: calc(18px + env(safe-area-inset-top, 0px)); z-index: 20; margin: 18px auto 0;
+  width: min(1120px, calc(100% - 2 * max(16px, env(safe-area-inset-left, 0px)) - 12px)); background: var(--black); color: var(--cream-50);
+  border-radius: var(--radius-pill); padding: 8px 8px 8px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; box-shadow: var(--shadow-nav); }
+.nav img { height: 24px; width: auto; }
+.nav__links { display: flex; gap: 28px; }
+.nav__links a { color: var(--cream-50); text-decoration: none; font-size: 15px; font-weight: 500; letter-spacing: -0.025em; opacity: .62; transition: opacity .15s; }
+@media (hover: hover) { .nav__links a:hover { opacity: 1; color: var(--cream-50); } }
+@media (max-width: 760px) { .nav__links { display: none; } .nav { padding-left: 18px; } }
+
+/* Preview label and chips */
+.preview-tag { display: inline-flex; align-items: center; background: var(--black); color: var(--cream-50); border-radius: var(--radius-pill); padding: 5px 12px; font-size: 12.5px; font-weight: 500; letter-spacing: 0.01em; white-space: nowrap; }
+.chip { display: inline-flex; align-items: center; border-radius: var(--radius-pill); padding: 4px 11px; font-size: 13px; font-weight: 500; box-shadow: inset 0 0 0 1px var(--rule-soft); color: var(--ink-2); white-space: nowrap; }
+.chip--act { background: var(--navy); color: var(--cream-50); box-shadow: none; }
+
+/* Hero */
+.hero { padding-block: clamp(36px, 5vw, 72px) clamp(48px, 6vw, 96px); }
+.hero__grid { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 64px); align-items: center; }
+.hero__copy { display: flex; flex-direction: column; gap: 26px; align-items: flex-start; }
+.pill-tag { display: inline-flex; align-items: center; gap: 10px; padding: 7px 16px 7px 12px; border-radius: var(--radius-pill); background: var(--paper); box-shadow: inset 0 0 0 1px var(--rule-soft); font-size: 14px; font-weight: 500; letter-spacing: -0.01em; }
+.pill-tag img { width: 18px; height: 18px; }
+.hero__cta { display: flex; flex-wrap: wrap; gap: 12px; }
+.hero__visual { position: relative; padding-bottom: 56px; }
+.hero__img { border-radius: var(--radius-panel); overflow: hidden; aspect-ratio: 1 / 1.08; background: var(--cream-200); }
+.hero__img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 16%); mask-image: linear-gradient(to right, transparent 0, #000 16%); }
+.pcard { position: absolute; left: -9%; bottom: 0; width: min(430px, 86%); background: var(--paper); border-radius: var(--radius-video); padding: 18px; box-shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 6px 18px rgba(46,43,39,0.14); display: flex; flex-direction: column; gap: 10px; }
+.pcard__head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 2px 2px 6px; }
+.pcard__title { font-weight: 600; letter-spacing: -0.02em; font-size: 17px; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--paper-field); border-radius: var(--radius-card); padding: 12px 14px; }
+.row__text { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.row__t { font-weight: 500; font-size: 15.5px; letter-spacing: -0.015em; }
+.row__s { font-size: 13.5px; color: var(--ink-3); }
+@media (max-width: 900px) {
+  .hero__grid { grid-template-columns: minmax(0, 1fr); }
+  .hero__visual { padding-bottom: 0; display: flex; flex-direction: column; gap: 14px; }
+  .pcard { position: static; width: 100%; }
+  .hero__img img { -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%); mask-image: linear-gradient(to bottom, #000 78%, transparent 100%); }
+}
+
+/* Sections */
+.section { padding-block: clamp(56px, 8vw, 120px); }
+.section__head { display: flex; flex-direction: column; gap: 16px; max-width: 760px; margin-bottom: clamp(32px, 4vw, 56px); }
+
+/* Steps */
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.step { background: var(--paper); border-radius: var(--radius-panel); padding: clamp(22px, 2.2vw, 32px); display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.step__n { font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; color: var(--ink-3); }
+.step__body { color: var(--ink-2); }
+.mini { margin-top: auto; padding-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+.mini__label { display: flex; justify-content: flex-end; margin-bottom: 2px; }
+.field-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--paper-field); border-radius: var(--radius-field); padding: 11px 14px; font-size: 15px; }
+.field-row span:last-child { color: var(--stone); font-size: 14px; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag { background: var(--paper-field); border-radius: var(--radius-pill); padding: 8px 14px; font-size: 14.5px; font-weight: 500; }
+.brain { background: var(--black); color: var(--cream-50); border-radius: var(--radius-card); padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.brain .tag { background: rgba(241,234,224,0.1); color: var(--cream-50); }
+.brain__t { font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(241,234,224,0.7); font-weight: 500; }
+.toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--paper-field); border-radius: var(--radius-field); padding: 10px 14px; font-size: 15px; }
+.switch { position: relative; display: inline-block; width: 46px; height: 28px; flex: none; }
+.switch input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; z-index: 1; }
+.switch .track { position: absolute; inset: 0; border-radius: var(--radius-pill); background: var(--cream-200); transition: background-color .18s; }
+.switch .track::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: var(--paper-warm); transition: transform .2s var(--ease); }
+.switch input:checked + .track { background: var(--navy); }
+.switch input:checked + .track::after { transform: translateX(18px); }
+.switch input:focus-visible + .track { outline: 3px solid var(--navy); outline-offset: 3px; }
+@media (max-width: 959px) { .steps { grid-template-columns: minmax(0, 1fr); } }
+
+/* Tasks (tabs) */
+.tasks { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(20px, 3vw, 48px); align-items: start; }
+.tabs { display: flex; flex-direction: column; gap: 8px; }
+.tab { text-align: left; background: transparent; border: 0; border-radius: var(--radius-card); padding: 18px 20px; font: inherit; color: var(--ink-2); cursor: pointer; display: flex; flex-direction: column; gap: 6px; box-shadow: inset 0 0 0 1px var(--rule-faint); transition: background-color .18s, color .18s; }
+.tab__t { font-weight: 600; font-size: clamp(19px, 1.5vw, 24px); letter-spacing: -0.03em; color: var(--ink); }
+.tab__d { font-size: 16px; line-height: 1.45; display: none; }
+.tab[aria-selected="true"] { background: var(--paper); box-shadow: inset 0 0 0 1px var(--rule-soft); }
+.tab[aria-selected="true"] .tab__d { display: block; }
+@media (hover: hover) { .tab:hover { background: var(--paper); } }
+.stage { background: var(--paper); border-radius: var(--radius-panel); padding: clamp(18px, 2.2vw, 32px); min-height: 100%; display: flex; flex-direction: column; gap: 18px; }
+.stage__bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.stage__name { font-weight: 600; letter-spacing: -0.02em; }
+.panel { display: flex; flex-direction: column; gap: 12px; animation: rise .35s var(--ease); }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.bubble { max-width: 78%; padding: 12px 16px; border-radius: 20px; font-size: 16px; background: var(--paper-field); align-self: flex-start; border-bottom-left-radius: 6px; }
+.draft { border-radius: var(--radius-card); background: var(--paper-field); padding: 16px; display: flex; flex-direction: column; gap: 12px; box-shadow: inset 0 0 0 1.5px var(--rule-soft); }
+.draft--right { align-self: flex-end; width: min(100%, 420px); }
+.draft__label { font-size: 13px; letter-spacing: 0.04em; color: var(--ink-3); font-weight: 500; }
+.draft__text { font-size: 16.5px; }
+.draft__actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.skel { height: 10px; border-radius: 6px; background: rgba(46,43,39,0.12); }
+.skel--s { width: 38%; } .skel--m { width: 64%; } .skel--l { width: 88%; }
+.doc { background: var(--paper-field); border-radius: var(--radius-card); padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+.doc__t { font-weight: 600; letter-spacing: -0.02em; }
+@media (max-width: 959px) { .tasks { grid-template-columns: minmax(0, 1fr); } .tabs { flex-direction: row; overflow-x: auto; gap: 8px; padding-bottom: 4px; } .tab { flex: none; padding: 14px 18px; } .tab__d { display: none !important; } .tabdesc { display: block !important; } }
+.tabdesc { display: none; color: var(--ink-2); }
+
+/* Run the day */
+.grid5 { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
+.grid5 .mini-card { grid-column: span 2; }
+.grid5 .mini-card:nth-child(n+4) { grid-column: span 3; }
+@media (max-width: 899px) { .grid5 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .grid5 .mini-card, .grid5 .mini-card:nth-child(n+4) { grid-column: span 1; } .grid5 .mini-card:last-child { grid-column: span 2; } }
+@media (max-width: 559px) { .grid5 { grid-template-columns: minmax(0, 1fr); } .grid5 .mini-card, .grid5 .mini-card:last-child { grid-column: span 1; } }
+.mini-card { background: var(--paper); border-radius: 28px; padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+.mini-card img { width: 22px; height: 22px; }
+.mini-card h3 { font-size: clamp(20px, 1.5vw, 24px); letter-spacing: -0.03em; }
+.mini-card p { color: var(--ink-2); font-size: 16.5px; }
+
+/* Why */
+.why { background: var(--black); color: var(--cream-50); border-radius: var(--radius-panel); padding: clamp(28px, 4vw, 64px); display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.6fr); gap: 32px; align-items: center; }
+.why__text { display: flex; flex-direction: column; gap: 20px; max-width: 640px; }
+.why p { font-size: clamp(19px, 1.6vw, 26px); line-height: 1.3; letter-spacing: -0.015em; font-weight: 500; }
+.why p + p { color: rgba(241,234,224,0.78); }
+.why img { width: min(260px, 100%); justify-self: end; }
+@media (max-width: 759px) { .why { grid-template-columns: minmax(0, 1fr); } .why img { justify-self: start; width: 160px; } }
+
+/* Signup */
+.signup { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(24px, 4vw, 64px); align-items: start; }
+.signup__side { display: flex; flex-direction: column; gap: 18px; }
+.strip { background: var(--paper); border-radius: var(--radius-card); padding: 16px 18px; font-size: 16px; color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--rule-soft); }
+.form { background: var(--paper); border-radius: var(--radius-panel); padding: clamp(22px, 2.6vw, 36px); display: flex; flex-direction: column; gap: 18px; }
+.f { display: flex; flex-direction: column; gap: 7px; }
+.f label { font-size: 15px; font-weight: 500; }
+.f .help { font-size: 14px; color: var(--ink-3); }
+.f input, .f select, .f textarea { font: 400 17px/1.3 var(--sans); color: var(--ink); background: var(--paper-field); border: 1.5px solid transparent; border-radius: var(--radius-field); padding: 13px 14px; width: 100%; }
+.f textarea { min-height: 104px; resize: vertical; }
+.f input:focus-visible, .f select:focus-visible, .f textarea:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.f.bad input, .f.bad textarea { border-color: var(--error); }
+.err { color: var(--error); font-size: 14px; min-height: 0; }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.success { background: var(--paper); border-radius: var(--radius-panel); padding: clamp(24px, 3vw, 40px); display: flex; flex-direction: column; gap: 12px; }
+@media (max-width: 959px) { .signup { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 520px) { .two { grid-template-columns: minmax(0, 1fr); } }
+
+/* FAQ */
+.faq { max-width: 860px; }
+.faq details { border-top: 1px solid var(--rule-soft); }
+.faq details:last-child { border-bottom: 1px solid var(--rule-soft); }
+.faq summary { list-style: none; cursor: pointer; padding: 22px 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-weight: 600; font-size: clamp(19px, 1.5vw, 24px); letter-spacing: -0.03em; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "\2192"; flex: none; transition: transform .2s var(--ease); }
+.faq details[open] summary::after { transform: rotate(90deg); }
+.faq p { padding: 0 0 24px; color: var(--ink-2); max-width: 680px; }
+
+/* Footer */
+.foot { background: var(--black); color: var(--cream-50); padding-block: 48px; margin-top: clamp(40px, 6vw, 96px); }
+.foot .inner { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; }
+.foot img { height: 24px; width: auto; }
+.foot p { color: rgba(241,234,224,0.75); font-size: 15px; max-width: 560px; }
+
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<header>
+  <nav class="nav" aria-label="Main">
+    <img src="/os/img/lockup-white.png" alt="ensemble" width="160" height="24">
+    <div class="nav__links">
+      <a href="#how">How it starts</a>
+      <a href="#tasks">Tasks</a>
+      <a href="#faq">Questions</a>
+    </div>
+    <a class="btn btn--cream" href="#signup">Join waiting list</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <div class="inner hero__grid">
+      <div class="hero__copy">
+        <span class="pill-tag"><img src="/os/img/burst.svg" alt="">Ensemble OS · Early access</span>
+        <h1 class="h-hero">Teach it your business <span class="wine">once</span>. It handles the repetitive work.</h1>
+        <p class="lead">Ensemble OS learns how your business runs, then takes on the quotes and follow-ups that eat your evenings.</p>
+        <div class="hero__cta">
+          <a class="btn btn--navy" href="#signup">Join the waiting list</a>
+          <a class="btn btn--ghost" href="https://calendly.com/asaf-ensemble-ai/20min" target="_blank" rel="noopener">Book a call</a>
+        </div>
+        <p class="fine">No payment taken. Early access means it is still being built.</p>
+      </div>
+      <div class="hero__visual">
+        <div class="hero__img"><img src="/os/img/smb-hero.jpg" alt="A blue felt puppet in glasses and a rust sweater holds up a felt speech bubble, an envelope, a note and a bell on strings." width="2048" height="1152"></div>
+        <div class="pcard" aria-label="Preview of the waiting list">
+          <div class="pcard__head"><span class="pcard__title">Waiting for you</span><span class="preview-tag">Preview · Example</span></div>
+          <div class="row"><div class="row__text"><span class="row__t">Draft quote</span><span class="row__s">From a customer’s request</span></div><span class="chip chip--act">Approve</span></div>
+          <div class="row"><div class="row__text"><span class="row__t">Draft reply</span><span class="row__s">WhatsApp, Thursday</span></div><span class="chip chip--act">Approve</span></div>
+          <div class="row"><div class="row__text"><span class="row__t">Follow-up for Dana</span><span class="row__s">Promised for Tuesday</span></div><span class="chip">Draft ready</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="how">
+    <div class="inner">
+      <div class="section__head">
+        <h2 class="h-section">How it starts.</h2>
+        <p class="lead">Setup is a short conversation about your business.</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <span class="step__n">Step 1</span>
+          <h3 class="h-card">Answer a few questions.</h3>
+          <p class="step__body">What you sell, how you price it, who your customers are and how you talk to them.</p>
+          <div class="mini">
+            <div class="mini__label"><span class="preview-tag">Preview · Example</span></div>
+            <div class="field-row"><span>What you sell</span><span>Add a line</span></div>
+            <div class="field-row"><span>How you price it</span><span>Add a line</span></div>
+            <div class="field-row"><span>Who your customers are</span><span>Add a line</span></div>
+            <div class="field-row"><span>How you talk to them</span><span>Add a line</span></div>
+          </div>
+        </article>
+        <article class="step">
+          <span class="step__n">Step 2</span>
+          <h3 class="h-card">Your business brain gets built.</h3>
+          <p class="step__body">Your answers, plus any documents you choose to add, become one place every task reads from, so you explain your business once.</p>
+          <div class="mini">
+            <div class="mini__label"><span class="preview-tag">Preview · Example</span></div>
+            <div class="brain">
+              <span class="brain__t">Your business brain</span>
+              <div class="tags"><span class="tag">Prices</span><span class="tag">Tone</span><span class="tag">Customers</span><span class="tag">Documents</span></div>
+            </div>
+          </div>
+        </article>
+        <article class="step">
+          <span class="step__n">Step 3</span>
+          <h3 class="h-card">Switch on the tasks you want.</h3>
+          <p class="step__body">Each task starts with sensible defaults. Change what you like and leave the rest.</p>
+          <div class="mini">
+            <div class="mini__label"><span class="preview-tag">Preview · Example</span></div>
+            <label class="toggle-row" for="sw1">WhatsApp assistant<span class="switch"><input type="checkbox" id="sw1" checked><span class="track"></span></span></label>
+            <label class="toggle-row" for="sw2">Quotes<span class="switch"><input type="checkbox" id="sw2" checked><span class="track"></span></span></label>
+            <label class="toggle-row" for="sw3">Follow-ups<span class="switch"><input type="checkbox" id="sw3"><span class="track"></span></span></label>
+            <label class="toggle-row" for="sw4">New leads<span class="switch"><input type="checkbox" id="sw4"><span class="track"></span></span></label>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="tasks" style="padding-top:0">
+    <div class="inner">
+      <div class="section__head">
+        <h2 class="h-section">What it will handle first.</h2>
+      </div>
+      <div class="tasks">
+        <div class="tabs" role="tablist" aria-label="Tasks">
+          <button class="tab" role="tab" id="tab-0" aria-controls="panel" aria-selected="true" data-i="0"><span class="tab__t">WhatsApp assistant</span><span class="tab__d">Drafts answers to the questions customers ask every week, in your tone, and sends them when you allow it. Anything it is unsure about goes to you.</span></button>
+          <button class="tab" role="tab" id="tab-1" aria-controls="panel" aria-selected="false" data-i="1"><span class="tab__t">Quotes</span><span class="tab__d">Turns a customer’s request into a draft quote with your prices and your wording. You approve it before it goes out.</span></button>
+          <button class="tab" role="tab" id="tab-2" aria-controls="panel" aria-selected="false" data-i="2"><span class="tab__t">Follow-ups</span><span class="tab__d">Remembers who you promised to get back to and drafts the message for the right moment. You choose what is allowed to go out on its own.</span></button>
+          <button class="tab" role="tab" id="tab-3" aria-controls="panel" aria-selected="false" data-i="3"><span class="tab__t">New leads</span><span class="tab__d">Catches new inquiries from your site and WhatsApp and tells you who to call first, with what each person asked next to their name.</span></button>
+        </div>
+        <div class="stage" id="panel" role="tabpanel" aria-labelledby="tab-0">
+          <p class="tabdesc" id="tabdesc"></p>
+          <div class="stage__bar"><span class="stage__name" id="stagename">WhatsApp assistant</span><span class="preview-tag">Preview · Example</span></div>
+          <div id="stagebody"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" style="padding-top:0">
+    <div class="inner">
+      <div class="section__head">
+        <h2 class="h-section">And it will run the day around them.</h2>
+      </div>
+      <div class="grid5">
+        <article class="mini-card"><img src="/os/img/burst.svg" alt=""><h3>Morning briefing</h3><p>Today’s meetings and everything waiting on you, in one message before you start.</p></article>
+        <article class="mini-card"><img src="/os/img/burst.svg" alt=""><h3>Daily planning</h3><p>Turns what is on your plate into an order for the day.</p></article>
+        <article class="mini-card"><img src="/os/img/burst.svg" alt=""><h3>Scheduling and reminders</h3><p>Books the meeting and reminds both sides.</p></article>
+        <article class="mini-card"><img src="/os/img/burst.svg" alt=""><h3>Team tasks</h3><p>Hands work to your team and checks it got done.</p></article>
+        <article class="mini-card"><img src="/os/img/burst.svg" alt=""><h3>Posts in your style</h3><p>Drafts social posts in your voice from what is happening in the business.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" style="padding-top:0">
+    <div class="inner">
+      <div class="why">
+        <div class="why__text">
+          <h2 class="h-section">Why I’m building this.</h2>
+          <p>I run Ensemble with a team of AI agents that know my business and share the work. The same team wrote this page.</p>
+          <p>Ensemble OS is the same idea for owners who don’t have time to set one up.</p>
+        </div>
+        <img src="/os/img/mark.png" alt="" width="242" height="120">
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="signup" style="padding-top:0">
+    <div class="inner signup">
+      <div class="signup__side">
+        <h2 class="h-section">Join the waiting list.</h2>
+        <p class="lead">Tell me a little about your business and the one task you would hand off first. That answer decides what I build first.</p>
+        <p class="strip">Early access. Ensemble OS is still being built, and the screens on this page are previews. I’m working with the first businesses to decide what it does first. No payment is taken.</p>
+        <p class="fine">Prefer to talk? <a href="https://calendly.com/asaf-ensemble-ai/20min" target="_blank" rel="noopener">Book a call</a></p>
+      </div>
+      <div>
+        <form class="form" id="form" novalidate>
+          <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+          <div class="f" id="f-name"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" maxlength="120"><span class="err" id="e-name" role="alert"></span></div>
+          <div class="f" id="f-contact"><label for="contact">WhatsApp or email</label><input id="contact" name="contact" autocomplete="email" maxlength="254"><span class="help">Whichever you answer faster.</span><span class="err" id="e-contact" role="alert"></span></div>
+          <div class="two">
+            <div class="f"><label for="type">Business type</label>
+              <select id="type" name="type"><option value="">Choose one</option><option>Home and trade services</option><option>Health and wellness</option><option>Agency or consulting</option><option>Retail or e-commerce</option><option>Other</option></select></div>
+            <div class="f"><label for="size">Team size</label>
+              <select id="size" name="size"><option value="">Choose one</option><option>Just me</option><option>2 to 10</option><option>11 to 50</option><option>More than 50</option></select></div>
+          </div>
+          <div class="f" id="f-task"><label for="task">What’s the first task you’d hand off?</label><textarea id="task" name="task" maxlength="1000"></textarea><span class="help">One thing you do every week and would gladly stop doing. Please leave out customer names and private details.</span><span class="err" id="e-task" role="alert"></span></div>
+          <span class="err" id="e-send" role="alert"></span>
+          <button class="btn btn--navy" type="submit">Join the waiting list</button>
+          <p class="fine">No payment taken. You’ll hear from me about early access. I’ll use your details only to contact you about Ensemble OS, and I won’t share them.</p>
+        </form>
+        <div class="success" id="success" hidden>
+          <h3 class="h-card">You’re on the list.</h3>
+          <p>There is no product to log into yet, since it is still being built. I’ll write when there is something to try.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="faq" style="padding-top:0">
+    <div class="inner">
+      <div class="section__head"><h2 class="h-section">Questions.</h2></div>
+      <div class="faq">
+        <details open><summary>Can I use it today?</summary><p>Not yet. It is in early access, which means it is still being built and I’m choosing the first businesses to build it with.</p></details>
+        <details><summary>What does it cost?</summary><p>Nothing is charged today and there is no price yet. If you join early access, you’ll hear the price before anything is billed.</p></details>
+        <details><summary>Will it message my customers on its own?</summary><p>Only what you allow. Each task starts with you approving what goes out, and you decide later which ones can run without you.</p></details>
+        <details><summary>What do I need to start?</summary><p>Your answers to a few questions about the business. Documents you already have, like price lists or old quotes, make the brain better, and they are optional.</p></details>
+        <details><summary>Where does my business information go?</summary><p>I haven’t finished deciding that. Before anyone shares real business data, I’ll write down where it is stored and who can see it.</p></details>
+        <details><summary>Who is it for?</summary><p>Owners of small service businesses, from a few people up to around fifty.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot wrap">
+  <div class="inner">
+    <img src="/os/img/lockup-white.png" alt="ensemble" width="160" height="24">
+    <p>Ensemble OS is an early-access preview from Ensemble. Still being built. No payment taken.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var tasks = [
+    { name: 'WhatsApp assistant',
+      desc: 'Drafts answers to the questions customers ask every week, in your tone, and sends them when you allow it. Anything it is unsure about goes to you.',
+      html: '<div class="panel"><div class="bubble">Hi, do you have time Thursday?</div>' +
+            '<div class="draft draft--right"><span class="draft__label">Draft reply, waiting for your approval</span><p class="draft__text">Thursday at 10:00 or 14:00 are open. Which works?</p>' +
+            '<div class="draft__actions"><span class="chip chip--act">Send</span><span class="chip">Edit</span></div></div></div>' },
+    { name: 'Quotes',
+      desc: 'Turns a customer’s request into a draft quote with your prices and your wording. You approve it before it goes out.',
+      html: '<div class="panel"><div class="doc"><span class="doc__t">Draft quote ready. Waiting for your approval.</span>' +
+            '<div class="skel skel--l"></div><div class="skel skel--m"></div><div class="skel skel--l"></div><div class="skel skel--s"></div></div>' +
+            '<div class="draft__actions"><span class="chip chip--act">Approve</span><span class="chip">Edit</span></div></div>' },
+    { name: 'Follow-ups',
+      desc: 'Remembers who you promised to get back to and drafts the message for the right moment. You choose what is allowed to go out on its own.',
+      html: '<div class="panel"><div class="draft"><span class="draft__label">Follow-up</span><p class="draft__text">You told Dana you’d send an update Tuesday. Draft ready.</p>' +
+            '<div class="draft__actions"><span class="chip chip--act">Review draft</span></div></div>' +
+            '<label class="toggle-row" for="sw5">Allowed to send on its own<span class="switch"><input type="checkbox" id="sw5"><span class="track"></span></span></label></div>' },
+    { name: 'New leads',
+      desc: 'Catches new inquiries from your site and WhatsApp and tells you who to call first, with what each person asked next to their name.',
+      html: '<div class="panel"><div class="row"><div class="row__text"><span class="row__t">New inquiry about a Saturday booking</span><span class="row__s">Suggested: call first</span></div><span class="chip">WhatsApp</span></div>' +
+            '<div class="row"><div class="row__text"><div class="skel skel--m" style="width:160px"></div><div class="skel skel--s" style="width:96px;margin-top:8px"></div></div><span class="chip">Website</span></div></div>' }
+  ];
+  var tabs = document.querySelectorAll('.tab'), body = document.getElementById('stagebody'),
+      nameEl = document.getElementById('stagename'), descEl = document.getElementById('tabdesc'), panel = document.getElementById('panel');
+  function show(i) {
+    tabs.forEach(function (t, k) { t.setAttribute('aria-selected', k === i ? 'true' : 'false'); t.tabIndex = k === i ? 0 : -1; });
+    nameEl.textContent = tasks[i].name; descEl.textContent = tasks[i].desc; body.innerHTML = tasks[i].html;
+    panel.setAttribute('aria-labelledby', 'tab-' + i);
+  }
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () { show(+t.dataset.i); });
+    t.addEventListener('keydown', function (e) {
+      var i = +t.dataset.i, n = null;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') n = (i + 1) % tasks.length;
+      if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') n = (i + tasks.length - 1) % tasks.length;
+      if (n !== null) { e.preventDefault(); show(n); tabs[n].focus(); }
+    });
+  });
+  show(0);
+
+  var form = document.getElementById('form'), success = document.getElementById('success');
+  var MSG = {
+    name: 'Add your name so I know who to write to.',
+    contact: 'That doesn’t look like an email or a phone number. Check it and try again.',
+    task: 'Add one task, even a rough one. It helps me decide what to build first.',
+    send: 'Your details didn’t go through. Try again in a minute, or use Book a call below.'
+  };
+  var FIELD_OF = { name: 'name', contact: 'contact', firstTask: 'task' };
+  function setErr(id, msg) {
+    document.getElementById('e-' + id).textContent = msg || '';
+    var box = document.getElementById('f-' + id);
+    if (box) box.classList.toggle('bad', !!msg);
+  }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = form.name.value.trim(), contact = form.contact.value.trim(), task = form.task.value.trim();
+    var okContact = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact) || /^[+\d][\d\s\-()]{6,}$/.test(contact);
+    setErr('name', name ? '' : MSG.name);
+    setErr('contact', okContact ? '' : MSG.contact);
+    setErr('task', task ? '' : MSG.task);
+    setErr('send', '');
+    if (!(name && okContact && task)) return;
+    var btn = form.querySelector('button[type=submit]');
+    btn.disabled = true;
+    var qs = new URLSearchParams(location.search);
+    fetch('/api/waitlist', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        name: name, contact: contact, businessType: form.type.value, teamSize: form.size.value, firstTask: task,
+        consentAt: new Date().toISOString(), website: form.website.value,
+        utm: { source: qs.get('utm_source') || '', medium: qs.get('utm_medium') || '', campaign: qs.get('utm_campaign') || '' }
+      })
+    }).then(function (res) {
+      return res.json().catch(function () { return null; }).then(function (j) { return { res: res, j: j }; });
+    }).then(function (o) {
+      if (o.res.ok && o.j && o.j.ok === true) { form.hidden = true; success.hidden = false; success.scrollIntoView({ block: 'nearest' }); return; }
+      var f = o.j && FIELD_OF[o.j.field];
+      if (f) setErr(f, MSG[f]); else setErr('send', MSG.send);
+      btn.disabled = false;
+    }).catch(function () { setErr('send', MSG.send); btn.disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>
